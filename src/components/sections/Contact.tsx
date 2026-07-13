@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import {
@@ -11,17 +12,18 @@ import {
   HiSparkles,
   HiUser,
   HiBriefcase,
+  HiChatBubbleLeftRight,
 } from 'react-icons/hi2';
 import { Section, SectionHeading } from '../ui/Section';
 import Button from '../ui/Button';
 import emailjs from '@emailjs/browser';
-import JourneyAnimation from '../ui/JourneyAnimation';
 
 interface FormValues {
   name: string;
   phone: string;
   email: string;
   businessType: string;
+  message: string;
 }
 
 const businessTypes = [
@@ -47,6 +49,7 @@ const contactItems = [
 ];
 
 export default function Contact() {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -85,15 +88,15 @@ export default function Contact() {
         company: "N/A",
         website: "N/A",
         requirement: "Website Development Inquiry",
-        message: `Business Type: ${data.businessType}. Quick contact form inquiry for a professional website.`,
+        message: `Business Type: ${data.businessType}\n\nMessage:\n${data.message}`,
       };
 
       console.log("Sending email with contact form params:", templateParams);
       const response = await emailjs.send(serviceId, templateId, templateParams);
       console.log("Email sent successfully:", response);
 
-      setSubmitted(true);
       reset();
+      navigate('/thank-you');
     } catch (error) {
       console.error("Failed to send email:", error);
       alert("Failed to send message. Please try again or contact us directly at smanvgroupsdigital@gmail.com");
@@ -268,6 +271,17 @@ export default function Contact() {
                     </select>
                   </div>
 
+                  {/* Your Message Input */}
+                  <div className="relative">
+                    <HiChatBubbleLeftRight className="absolute left-3 top-3 h-5 w-5 text-ink-400" />
+                    <textarea
+                      rows={4}
+                      className="w-full rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 resize-none"
+                      placeholder="Your Message (Tell us what you are building)"
+                      {...register('message', { required: 'Message is required' })}
+                    />
+                  </div>
+
                   {/* Submit Button */}
                   <Button
                     type="submit"
@@ -286,9 +300,6 @@ export default function Contact() {
               )}
             </AnimatePresence>
           </div>
-
-          {/* Journey Simulation Animation */}
-          <JourneyAnimation />
         </motion.div>
       </div>
     </Section>

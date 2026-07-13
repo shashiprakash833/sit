@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import emailjs from '@emailjs/browser';
@@ -44,9 +45,10 @@ const preferredTimes = [
 ];
 
 export default function PopupContactForm() {
+  const navigate = useNavigate();
   const [activePopup, setActivePopup] = useState<'contact' | 'callNow' | null>(null);
-  const [contactSubmitted, setContactSubmitted] = useState(false);
-  const [callSubmitted, setCallSubmitted] = useState(false);
+  const contactSubmitted = false;
+  const callSubmitted = false;
 
   const {
     register: registerContact,
@@ -135,13 +137,10 @@ export default function PopupContactForm() {
       };
 
       await emailjs.send(serviceId, templateId, templateParams);
-      setContactSubmitted(true);
       resetContact();
-
-      // Auto close and trigger next popup after 3 seconds on success
-      setTimeout(() => {
-        handleCloseContact();
-      }, 3000);
+      setActivePopup(null);
+      sessionStorage.setItem('smanv_contact_popup_done', 'true');
+      navigate('/thank-you');
     } catch (error) {
       console.error("Failed to send contact inquiry:", error);
       alert("Failed to send message. Please try again or contact us directly at smanvgroupsdigital@gmail.com");
@@ -171,13 +170,10 @@ export default function PopupContactForm() {
       };
 
       await emailjs.send(serviceId, templateId, templateParams);
-      setCallSubmitted(true);
       resetCall();
-
-      // Auto close after 3 seconds on success
-      setTimeout(() => {
-        handleCloseCallNow();
-      }, 3000);
+      setActivePopup(null);
+      sessionStorage.setItem('smanv_call_popup_done', 'true');
+      navigate('/thank-you');
     } catch (error) {
       console.error("Failed to schedule callback:", error);
       alert("Failed to send request. Please try again or call us at +91-7975363425");

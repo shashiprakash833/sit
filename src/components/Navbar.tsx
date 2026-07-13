@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { HiBars3, HiXMark, HiArrowRight, HiPhone } from 'react-icons/hi2';
 import Logo from './Logo';
@@ -8,6 +9,8 @@ import { navLinks } from '../data/site';
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === '/website-development-services';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -44,7 +47,7 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={isHome ? link.href : `/website-development-services${link.href}`}
                   className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                     solid ? 'text-ink-600 hover:text-primary-700 hover:bg-primary-50' : 'text-ink-700 hover:text-primary-700 hover:bg-white/60'
                   }`}
@@ -110,7 +113,7 @@ export default function Navbar() {
                       transition={{ delay: 0.08 + i * 0.06, duration: 0.35 }}
                     >
                       <a
-                        href={link.href}
+                        href={isHome ? link.href : `/website-development-services${link.href}`}
                         onClick={() => setOpen(false)}
                         className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-semibold text-ink-800 transition hover:bg-primary-50 hover:text-primary-700"
                       >

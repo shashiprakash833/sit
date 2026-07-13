@@ -2,47 +2,52 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import {
   HiStar,
-  HiClock,
-  HiMagnifyingGlass,
-  HiDevicePhoneMobile,
-  HiGlobeAlt,
   HiSparkles,
-  HiCheckCircle,
   HiPhone,
+  HiChatBubbleLeftRight,
+  HiDevicePhoneMobile,
+  HiMagnifyingGlass,
+  HiClock,
+  HiShieldCheck,
 } from 'react-icons/hi2';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
 import JourneyAnimation from '../ui/JourneyAnimation';
 
-const heroFeatures = [
+const highlightBadges = [
   {
-    icon: HiGlobeAlt,
-    title: 'Free Domain & Hosting Guidance',
-    desc: 'Zero tech confusion. We guide you to set up your domain and server with 100% ownership under your name.',
-    color: 'from-blue-500/10 to-blue-500/20 text-blue-600 border-blue-100',
+    title: 'Free Consultation',
+    desc: 'Expert strategic blueprint & planning session.',
+    icon: HiChatBubbleLeftRight,
+    gradient: 'from-blue-500/5 to-indigo-500/5 hover:from-blue-500/10 hover:to-indigo-500/10 border-blue-500/10 text-blue-600',
+    dotColor: 'bg-blue-500',
   },
   {
+    title: 'Mobile-Friendly',
+    desc: '100% pixel-perfect responsive layout on all devices.',
     icon: HiDevicePhoneMobile,
-    title: 'Mobile Responsive Design',
-    desc: '100% pixel-perfect layouts optimized to load blazing fast and look stunning on all smartphones & tablets.',
-    color: 'from-purple-500/10 to-purple-500/20 text-purple-600 border-purple-100',
+    gradient: 'from-purple-500/5 to-pink-500/5 hover:from-purple-500/10 hover:to-pink-500/10 border-purple-500/10 text-purple-600',
+    dotColor: 'bg-purple-500',
   },
   {
+    title: 'SEO Ready',
+    desc: 'Optimized standard structure to rank fast on Google.',
     icon: HiMagnifyingGlass,
-    title: 'SEO-Ready Website',
-    desc: 'Structured HTML, schema markup, and speed optimizations built-in to rank high on Google from day one.',
-    color: 'from-amber-500/10 to-amber-500/20 text-amber-600 border-amber-100',
+    gradient: 'from-amber-500/5 to-orange-500/5 hover:from-amber-500/10 hover:to-orange-500/10 border-amber-500/10 text-amber-600',
+    dotColor: 'bg-amber-500',
   },
   {
-    icon: HiClock,
     title: 'Fast 7-Day Delivery',
-    desc: 'We respect your time. Launch a professional corporate website ready for business in just one week.',
-    color: 'from-emerald-500/10 to-emerald-500/20 text-emerald-600 border-emerald-100',
+    desc: 'Rapid development and launch in just one week.',
+    icon: HiClock,
+    gradient: 'from-emerald-500/5 to-teal-500/5 hover:from-emerald-500/10 hover:to-teal-500/10 border-emerald-500/10 text-emerald-600',
+    dotColor: 'bg-emerald-500',
   },
   {
-    icon: HiCheckCircle,
     title: '30 Days Free Support',
-    desc: 'Post-launch peace of mind. We handle minor content edits, security updates, and backups absolutely free.',
-    color: 'from-rose-500/10 to-rose-500/20 text-rose-600 border-rose-100',
+    desc: 'Post-launch maintenance, security, and content updates.',
+    icon: HiShieldCheck,
+    gradient: 'from-rose-500/5 to-red-500/5 hover:from-rose-500/10 hover:to-red-500/10 border-rose-500/10 text-rose-600',
+    dotColor: 'bg-rose-500',
   },
 ];
 
@@ -105,18 +110,38 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.08 }}
           >
-            Get a Professional Business Website in <span className="text-gradient">7 Days</span> – Starting at <span className="text-gradient">₹9,999</span>
+            Get a Professional Business Website in <span className="text-gradient">7 Days</span> – Starting at <span className="line-through text-ink-400 font-normal text-[0.7em] mr-2">₹22,000</span><span className="text-gradient">₹9,999</span>
           </motion.h1>
 
-          {/* Subheadline (Point 1) */}
-          <motion.p
-            className="mt-3 text-sm font-bold uppercase tracking-wider text-primary-600 sm:text-base"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16 }}
-          >
-            Free Consultation • Mobile-Friendly • SEO Ready
-          </motion.p>
+          {/* Subheadline Highlight Grid (Point 1 & 6) */}
+          <div className="mt-5 grid grid-cols-2 gap-2 max-w-lg w-full">
+            {highlightBadges.map((badge, idx) => {
+              const Icon = badge.icon;
+              const isLast = idx === highlightBadges.length - 1;
+              return (
+                <motion.div
+                  key={badge.title}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.1 + idx * 0.05 }}
+                  className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl border bg-gradient-to-r ${badge.gradient} backdrop-blur-sm shadow-sm transition-all duration-300 hover:shadow-md hover:scale-[1.02] ${isLast ? 'col-span-2' : ''}`}
+                >
+                  {/* Icon Box */}
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm border border-slate-100/50 text-current">
+                    <Icon className="h-4 w-4" />
+                  </div>
+
+                  {/* Title */}
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-[11px] sm:text-xs font-extrabold text-ink-900 tracking-tight truncate">
+                      {badge.title}
+                    </h4>
+                  </div>
+                  <span className={`inline-block h-1 w-1 rounded-full ${badge.dotColor} animate-pulse shrink-0`} />
+                </motion.div>
+              );
+            })}
+          </div>
 
           {/* Above-the-fold CTA Buttons (Point 2) */}
           <motion.div
@@ -129,7 +154,15 @@ export default function Hero() {
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                const contactSection = document.getElementById('contact');
+                if (contactSection) {
+                  contactSection.scrollIntoView({ behavior: 'smooth' });
+                  // Focus the name input inside the contact form after scroll transition
+                  setTimeout(() => {
+                    const nameInput = contactSection.querySelector('input[name="name"]') as HTMLInputElement;
+                    if (nameInput) nameInput.focus();
+                  }, 800);
+                }
               }}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 text-sm font-bold text-white shadow-md hover:bg-primary-700 transition duration-200 text-center cursor-pointer"
             >
@@ -156,34 +189,46 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          {/* Highlights of Why Choose Us with high-level animation (Point 6) */}
-          <div className="mt-8 w-full border-t border-ink-100 pt-6">
-            <h3 className="text-base font-bold text-ink-900 tracking-tight uppercase mb-4">
-              Why Choose SMANV IT
-            </h3>
-            <div className="grid gap-3 sm:grid-cols-1">
-              {heroFeatures.map((feature, idx) => {
-                const Icon = feature.icon;
-                return (
-                  <motion.div
-                    key={feature.title}
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 + idx * 0.1 }}
-                    className="flex gap-4 p-3 rounded-2xl border border-ink-100 bg-white/60 hover:bg-white shadow-soft hover:shadow-card transition duration-200 group"
-                  >
-                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${feature.color} border transition duration-200 group-hover:scale-110`}>
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-ink-900">{feature.title}</h4>
-                      <p className="mt-0.5 text-xs text-ink-500 leading-relaxed">{feature.desc}</p>
-                    </div>
-                  </motion.div>
-                );
-              })}
+          {/* Social Media Links (Visible on all devices, especially optimized for mobile) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.28 }}
+            className="mt-6 flex flex-wrap items-center gap-3 bg-slate-50 border border-slate-100 rounded-2xl px-4 py-2.5 shadow-sm"
+          >
+            <span className="text-[11px] font-extrabold text-ink-500 uppercase tracking-wider">Follow Us:</span>
+            <div className="flex items-center gap-2.5">
+              <a
+                href="https://www.facebook.com/smanvgroups"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink-100 bg-white text-ink-600 shadow-sm transition-all duration-300 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] hover:shadow-[0_0_12px_rgba(24,119,242,0.35)]"
+                aria-label="Facebook"
+              >
+                <FaFacebookF className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/smanv_groups/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink-100 bg-white text-ink-600 shadow-sm transition-all duration-300 hover:bg-gradient-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] hover:text-white hover:border-[#ee2a7b] hover:shadow-[0_0_12px_rgba(238,42,123,0.35)]"
+                aria-label="Instagram"
+              >
+                <FaInstagram className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/smanv-groups/?viewAsMember=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink-100 bg-white text-ink-600 shadow-sm transition-all duration-300 hover:bg-[#0077B5] hover:text-white hover:border-[#0077B5] hover:shadow-[0_0_12px_rgba(0,119,181,0.35)]"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedinIn className="h-4 w-4" />
+              </a>
             </div>
-          </div>
+          </motion.div>
+
+
         </motion.div>
 
         {/* Right Side Simulator Animation (replaces Form) */}

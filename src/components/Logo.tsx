@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router-dom';
+
 interface LogoProps {
   className?: string;
   dark?: boolean;
@@ -5,9 +7,12 @@ interface LogoProps {
 }
 
 export default function Logo({ className = '', dark = false, height = 40 }: LogoProps) {
+  const location = useLocation();
+  const isHome = location.pathname === '/website-development-services';
+
   return (
     <a
-      href="#home"
+      href={isHome ? "#home" : "/website-development-services"}
       className={`group inline-flex items-center ${className}`}
       aria-label="SMANV IT — navigating progress with precision"
     >

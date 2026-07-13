@@ -8,13 +8,14 @@ import Hero from './components/sections/Hero';
 import Services from './components/sections/Services';
 import Features from './components/sections/Features';
 import Industries from './components/sections/Industries';
-import WhyChooseUs from './components/sections/WhyChooseUs';
 import Process from './components/sections/Process';
 import Portfolio from './components/sections/Portfolio';
 import Pricing from './components/sections/Pricing';
 import CTA from './components/sections/CTA';
 import FAQ from './components/sections/FAQ';
 import Contact from './components/sections/Contact';
+import ThankYou from './components/sections/ThankYou';
+import PrivacyPolicyView from './components/PrivacyPolicyView';
 
 function Home() {
   return (
@@ -23,7 +24,6 @@ function Home() {
       <Services />
       <Features />
       <Industries />
-      <WhyChooseUs />
       <Process />
       <Portfolio />
       <Pricing />
@@ -50,6 +50,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/website-development-services" replace />} />
           <Route path="/website-development-services" element={<Home />} />
+          <Route path="/thank-you" element={<ThankYou />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyView />} />
           <Route path="*" element={<Navigate to="/website-development-services" replace />} />
         </Routes>
       </main>

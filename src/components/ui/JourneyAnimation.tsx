@@ -1,512 +1,334 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Heart,
-  Play,
-  Share2,
-  MapPin,
   Sparkles,
-  MessageCircle,
+  MessageSquare,
+  Palette,
   Code,
-  Globe,
+  CheckCircle2
 } from 'lucide-react';
 
-export default function JourneyAnimation() {
-  const [clickCount, setClickCount] = useState(0);
+interface ProcessStep {
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+  planetColor: string;
+  orbitRadius: number;
+  planetSize: number;
+}
 
-  // Trigger interactive wave shockwave when user clicks the megaphone
-  const handleMegaphoneClick = () => {
-    setClickCount((prev) => prev + 1);
-  };
+const processSteps: ProcessStep[] = [
+  {
+    title: 'Requirement Discussion',
+    icon: MessageSquare,
+    color: 'text-cyan-400',
+    planetColor: '#0ea5e9',
+    orbitRadius: 65,
+    planetSize: 10,
+  },
+  {
+    title: 'Planning & Design',
+    icon: Palette,
+    color: 'text-purple-400',
+    planetColor: '#a855f7',
+    orbitRadius: 100,
+    planetSize: 12,
+  },
+  {
+    title: 'Development',
+    icon: Code,
+    color: 'text-blue-400',
+    planetColor: '#3b82f6',
+    orbitRadius: 135,
+    planetSize: 14,
+  },
+  {
+    title: 'Testing',
+    icon: CheckCircle2,
+    color: 'text-pink-400',
+    planetColor: '#ec4899',
+    orbitRadius: 170,
+    planetSize: 11,
+  },
+];
+
+export default function JourneyAnimation() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [baseAngle, setBaseAngle] = useState(0);
+
+  // 1. Smooth high-performance continuous rotation animation frame
+  useEffect(() => {
+    let animationFrameId: number;
+    const updateAngle = () => {
+      setBaseAngle((prev) => (prev + 0.3) % 360);
+      animationFrameId = requestAnimationFrame(updateAngle);
+    };
+    animationFrameId = requestAnimationFrame(updateAngle);
+    return () => cancelAnimationFrame(animationFrameId);
+  }, []);
+
+  // 2. Auto-cycle active planet at equal 5-second intervals
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % processSteps.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentStep = processSteps[activeIndex];
+
+  // Center coordinates of the globe system (adjusted vertically for extra height)
+  const centerX = 300;
+  const centerY = 210;
+
+  // Horizontal ellipse scale factors (increased vertically to occupy more vertical space)
+  const rxScale = 1.35;
+  const ryScale = 0.92;
 
   return (
-    <div className="relative w-full aspect-[4/3] max-w-[620px] lg:max-w-none mx-auto select-none overflow-visible flex items-center justify-center">
-      {/* BACKGROUND GLOWS AND DECORATIVE DOTS GRID */}
-      <div className="absolute inset-0 bg-dots opacity-40 pointer-events-none" />
-      
-      {/* SOFT ORBIT BLURS (BRAND FAMILIAR GLOWS) */}
-      <div className="absolute top-[30%] left-[25%] w-[250px] h-[150px] rounded-full bg-primary-400/10 blur-[60px] -z-10 pointer-events-none animate-pulse" style={{ animationDuration: '6s' }} />
-      <div className="absolute bottom-[20%] right-[15%] w-[180px] h-[120px] rounded-full bg-accent-400/10 blur-[50px] -z-10 pointer-events-none animate-pulse" style={{ animationDuration: '8s' }} />
+    <div
+      className="w-full bg-slate-50/80 rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-[0_15px_40px_rgba(15,23,42,0.06)] backdrop-blur-md relative overflow-visible select-none flex flex-col items-center justify-center"
+      id="journey-solar-system"
+    >
+      {/* Dynamic background glow following the active planet's color theme */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-[380px] h-[380px] rounded-full blur-[130px] opacity-[0.14] pointer-events-none transition-all duration-1000 ease-in-out"
+        style={{
+          backgroundColor: currentStep.planetColor,
+        }}
+      />
 
-      {/* MAIN ANIMATION CONTAINER */}
-      <div className="relative w-full h-full flex items-center justify-center">
+      {/* Futuristic Header Tag */}
+      <div className="absolute top-4 left-6 flex items-center gap-2">
+        <span className="flex h-1.5 w-1.5 rounded-full bg-cyan-500 animate-ping" />
+        <h3 className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">
+          Holographic Process Hub
+        </h3>
+      </div>
+
+      {/* THE ENLARGED HORIZONTAL ELLIPSE GLOBE */}
+      <div className="relative w-full aspect-[16/12] max-w-[620px] flex items-center justify-center overflow-visible mt-2">
         
-        {/* SVG CANVAS FOR ORBIT LINES, DECORATIVE CONNECTORS, AND CENTRAL ILLUSTRATION */}
         <svg
-          viewBox="0 0 540 420"
-          className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
+          viewBox="0 0 600 420"
+          className="w-full h-full overflow-visible pointer-events-none z-10"
         >
           <defs>
-            {/* Primary Blue & Accent Cyan Gradients matching SMANV IT style */}
-            <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#3b82f6" /> {/* Blue 500 */}
-              <stop offset="100%" stopColor="#1d4ed8" /> {/* Blue 700 */}
-            </linearGradient>
-            
-            <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#22d3ee" /> {/* Cyan 400 */}
-              <stop offset="100%" stopColor="#0891b2" /> {/* Cyan 600 */}
+            {/* Ambient Sun backglow */}
+            <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#eab308" stopOpacity="0.45" />
+              <stop offset="60%" stopColor="#ca8a04" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            </radialGradient>
+
+            {/* Tracking laser line connecting center to active planet */}
+            <linearGradient id="laserBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#facc15" stopOpacity="0.95" />
+              <stop offset="100%" stopColor={currentStep.planetColor} stopOpacity="0.15" />
             </linearGradient>
 
-            <linearGradient id="mouthGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#1e293b" /> {/* Dark interior */}
-              <stop offset="100%" stopColor="#0f172a" />
-            </linearGradient>
-
-            <linearGradient id="softGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.0" />
-            </linearGradient>
+            {/* Circle text path for outer rotating badge */}
+            <path
+              id="sunTextPath"
+              d={`M ${centerX},${centerY} m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0`}
+            />
           </defs>
 
-          {/* BACKGROUND CONCENTRIC ORBIT ELLIPSES (Tilted and styled like Quantech reference) */}
-          <g className="opacity-85">
-            {/* Inner Orbit (Accent color) */}
-            <ellipse
-              cx="260"
-              cy="210"
-              rx="155"
-              ry="52"
-              fill="none"
-              stroke="#cbd5e1"
-              strokeWidth="1.5"
-              strokeDasharray="6,4"
-              transform="rotate(-18, 260, 210)"
-            />
-            {/* Middle Main Orbit (Primary Blue) */}
-            <ellipse
-              cx="260"
-              cy="210"
-              rx="210"
-              ry="74"
-              fill="none"
-              stroke="#bfdbfe"
-              strokeWidth="2.2"
-              transform="rotate(-28, 260, 210)"
-            />
-            {/* Outer Giant Orbit */}
-            <ellipse
-              cx="260"
-              cy="210"
-              rx="250"
-              ry="92"
-              fill="none"
-              stroke="#e2e8f0"
-              strokeWidth="1.2"
-              strokeDasharray="4,6"
-              transform="rotate(-34, 260, 210)"
-            />
+          {/* 1. Concentric Elliptical Orbit Paths */}
+          {processSteps.map((srv, i) => {
+            const isSelected = i === activeIndex;
+            return (
+              <ellipse
+                key={`orbit-${i}`}
+                cx={centerX}
+                cy={centerY}
+                rx={srv.orbitRadius * rxScale}
+                ry={srv.orbitRadius * ryScale}
+                fill="none"
+                stroke={isSelected ? srv.planetColor : 'rgba(71, 85, 105, 0.18)'}
+                strokeWidth={isSelected ? '2' : '1'}
+                strokeDasharray={isSelected ? 'none' : '4 6'}
+                className="transition-all duration-700"
+              />
+            );
+          })}
+
+          {/* 2. THE CENTRAL GLOWING SUN (SMANV Core) */}
+          <g>
+            <circle cx={centerX} cy={centerY} r="60" fill="url(#sunGlow)" />
+            
+            {/* Sleek multi-layered tech Sun sphere */}
+            <circle cx={centerX} cy={centerY} r="28" fill="#090d16" stroke="#eab308" strokeWidth="2.5" />
+            <circle cx={centerX} cy={centerY} r="22" fill="none" stroke="#facc15" strokeWidth="1" className="animate-pulse" />
+            <circle cx={centerX} cy={centerY} r="8" fill="#facc15" />
+
+            {/* Centered monospace branding */}
+            <text
+              x={centerX}
+              y={centerY + 3}
+              textAnchor="middle"
+              fill="#ffffff"
+              fontSize="9"
+              fontWeight="900"
+              fontFamily="monospace"
+              letterSpacing="1.2"
+            >
+              SMANV
+            </text>
+
+            {/* Orbit text rotation */}
+            <motion.g
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 25, ease: 'linear' }}
+              style={{ transformOrigin: `${centerX}px ${centerY}px` }}
+            >
+              <text fill="#ca8a04" fontSize="6" fontWeight="bold" fontFamily="monospace" letterSpacing="1.2" opacity="0.6">
+                <textPath href="#sunTextPath" startOffset="0%">
+                  SMANV INFO TECH • NAVIGATING PROGRESS •
+                </textPath>
+              </text>
+            </motion.g>
           </g>
 
-          {/* ANIMATED ORBITING BEADS (Circles sliding along path) */}
-          {/* Cyan Bead Inner */}
-          <motion.circle
-            r="5"
-            fill="#06b6d4"
-            stroke="#0f172a"
-            strokeWidth="1.5"
-            animate={{
-              cx: [130, 260, 390, 260, 130],
-              cy: [175, 235, 185, 155, 175],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 8,
-              ease: "linear"
-            }}
-          />
-          {/* Blue Bead Outer */}
-          <motion.circle
-            r="6.5"
-            fill="#2563eb"
-            stroke="#ffffff"
-            strokeWidth="2"
-            animate={{
-              cx: [440, 260, 80, 260, 440],
-              cy: [280, 140, 150, 300, 280],
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 12,
-              ease: "linear"
-            }}
-          />
+          {/* 3. PLANETS & DETAILED POINT BADGES (Rendered dynamically using Elliptical math) */}
+          {processSteps.map((srv, i) => {
+            const isSelected = i === activeIndex;
+            
+            // Calculate coordinates along the elliptical orbit dynamically
+            const angleDeg = (baseAngle + i * (360 / processSteps.length)) % 360;
+            const angleRad = angleDeg * (Math.PI / 180);
+            
+            const x = centerX + srv.orbitRadius * rxScale * Math.cos(angleRad);
+            const y = centerY + srv.orbitRadius * ryScale * Math.sin(angleRad);
 
-          {/* DECORATIVE CONE SHOCKWAVES (Radiates when clicking megaphone) */}
-          <g key={clickCount}>
-            {clickCount > 0 && (
-              <>
-                <motion.path
-                  d="M 120,170 C 80,140 80,240 120,210"
-                  fill="none"
-                  stroke="#3b82f6"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  initial={{ opacity: 0.8, scale: 0.8, x: 0 }}
-                  animate={{ opacity: 0, scale: 1.5, x: -70 }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
+            // Active step components
+            const PlanetIcon = srv.icon;
+
+            // Smart tooltip positioning to prevent viewport clipping
+            const isLeft = x < centerX;
+            const badgeX = isLeft ? x - 185 : x + 25;
+            const badgeY = y - 28;
+
+            return (
+              <g key={`planet-step-${i}`}>
+                
+                {/* Connection laser beam targeting the active zoomed-in planet */}
+                {isSelected && (
+                  <motion.line
+                    x1={centerX}
+                    y1={centerY}
+                    x2={x}
+                    y2={y}
+                    stroke="url(#laserBeam)"
+                    strokeWidth="2.2"
+                    strokeDasharray="4 4"
+                    initial={{ strokeDashoffset: 0 }}
+                    animate={{ strokeDashoffset: [-20, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+                  />
+                )}
+
+                {/* Animated active radar rings */}
+                {isSelected && (
+                  <motion.circle
+                    cx={x}
+                    cy={y}
+                    animate={{
+                      r: srv.planetSize * 2.8,
+                      opacity: [0.65, 0, 0.65],
+                    }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 2,
+                      ease: 'easeInOut',
+                    }}
+                    fill="none"
+                    stroke={srv.planetColor}
+                    strokeWidth="1.5"
+                  />
+                )}
+
+                {/* Planet Circle itself (Zooms in dramatically when selected!) */}
+                <motion.circle
+                  cx={x}
+                  cy={y}
+                  animate={{
+                    r: isSelected ? srv.planetSize * 2.1 : srv.planetSize,
+                    strokeWidth: isSelected ? 3.5 : 1.5,
+                  }}
+                  fill={isSelected ? srv.planetColor : '#090d16'}
+                  stroke={isSelected ? '#ffffff' : srv.planetColor}
+                  transition={{ type: 'spring', stiffness: 100, damping: 15 }}
+                  className="cursor-pointer pointer-events-auto"
+                  onClick={() => setActiveIndex(i)}
                 />
-                <motion.path
-                  d="M 110,150 C 60,110 60,270 110,230"
-                  fill="none"
-                  stroke="#06b6d4"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  initial={{ opacity: 0.6, scale: 0.8, x: -10 }}
-                  animate={{ opacity: 0, scale: 1.7, x: -110 }}
-                  transition={{ duration: 1.0, ease: "easeOut", delay: 0.15 }}
-                />
-              </>
-            )}
-          </g>
 
-          {/* GENTLE SOUND WAVE RIPPLES (Broadcasting Waves) */}
-          <g className="stroke-primary-500/30 fill-none">
-            <motion.path
-              d="M 130,175 C 100,155 100,225 130,205"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              animate={{ opacity: [0.3, 0.8, 0.3], scale: [0.95, 1.05, 0.95] }}
-              transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-            />
-            <motion.path
-              d="M 115,160 C 75,130 75,250 115,220"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              animate={{ opacity: [0.2, 0.6, 0.2], scale: [0.92, 1.08, 0.92] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", delay: 0.5 }}
-            />
-          </g>
+                {/* Inner sphere accent core */}
+                <motion.circle
+                  cx={x}
+                  cy={y}
+                  animate={{
+                    r: isSelected ? (srv.planetSize * 2.1) / 2.5 : srv.planetSize / 2.5
+                  }}
+                  transition={{ type: 'spring', stiffness: 100, damping: 15 }}
+                  fill={isSelected ? '#ffffff' : 'rgba(255, 255, 255, 0.15)'}
+                />
+
+                {/* ELEGANT HOLOGRAPHIC TOOLTIP BADGE: Shows the exact "point of it" */}
+                <AnimatePresence>
+                  {isSelected && (
+                    <foreignObject
+                      x={badgeX}
+                      y={badgeY}
+                      width="170"
+                      height="60"
+                      className="overflow-visible pointer-events-none z-50"
+                    >
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.8, y: -10 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        className="bg-slate-950/95 border border-cyan-500/40 rounded-xl p-2 shadow-[0_4px_25px_rgba(34,211,238,0.3)] flex items-center gap-2.5 relative"
+                      >
+                        {/* Glow indicator line on active card edge */}
+                        <div
+                          className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-2/3 rounded-r-md"
+                          style={{ backgroundColor: srv.planetColor }}
+                        />
+
+                        {/* Sparkle decorative aura */}
+                        <div className="absolute -top-1.5 -right-1.5 bg-cyan-500/10 rounded-full p-0.5 border border-cyan-500/30">
+                          <Sparkles className="h-2 w-2 text-cyan-400" />
+                        </div>
+
+                        {/* Miniature Icon Frame */}
+                        <div className={`p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 shrink-0 ml-1`}>
+                          <PlanetIcon className="w-4.5 h-4.5" />
+                        </div>
+
+                        {/* Title text */}
+                        <div className="flex flex-col min-w-0">
+                          <span className="text-[8px] font-mono uppercase tracking-widest text-slate-500 font-bold leading-none mb-1">
+                            Active Step 0{i + 1}
+                          </span>
+                          <span className="text-xs font-black text-white tracking-tight leading-tight truncate">
+                            {srv.title}
+                          </span>
+                        </div>
+                      </motion.div>
+                    </foreignObject>
+                  )}
+                </AnimatePresence>
+
+              </g>
+            );
+          })}
         </svg>
 
-        {/* ==========================================
-            CENTRAL MEGAPHONE ARTWORK (SVG + INTERACTIVE)
-            ========================================== */}
-        <motion.div
-          className="absolute z-20 cursor-pointer pointer-events-auto"
-          style={{ width: 280, height: 260 }}
-          whileHover={{ scale: 1.04, rotate: -2 }}
-          whileTap={{ scale: 0.96 }}
-          onClick={handleMegaphoneClick}
-          title="Click to Broadcast leads!"
-        >
-          <svg
-            viewBox="0 0 300 280"
-            className="w-full h-full overflow-visible drop-shadow-[0_12px_36px_rgba(37,99,235,0.18)]"
-          >
-            {/* Base Megaphone elements in a rotated group targeting bottom-left projection */}
-            <g transform="translate(155, 140) rotate(-23)">
-              
-              {/* 1. HANDLE (Deep ink gray) */}
-              <path
-                d="M 75,22 L 65,95 C 63,101 78,103 80,95 L 90,22 Z"
-                fill="#1e293b"
-                stroke="#0f172a"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {/* Trigger Button on Handle */}
-              <circle cx="75" cy="52" r="5" fill="#f43f5e" stroke="#0f172a" strokeWidth="2" />
-
-              {/* 2. REAR DRIVER ACCENT (Metallic slate cap) */}
-              <path
-                d="M 80,-25 L 122,-25 C 127,-25 127,25 122,25 L 80,25 Z"
-                fill="#f1f5f9"
-                stroke="#0f172a"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {/* Back Rounded Cap */}
-              <ellipse
-                cx="122"
-                cy="0"
-                rx="8"
-                ry="25"
-                fill="#475569"
-                stroke="#0f172a"
-                strokeWidth="3.5"
-              />
-
-              {/* 3. MAIN CONE BODY (Elegant High-Contrast White) */}
-              <path
-                d="M -90,-70 L 80,-25 C 80,-25 80,25 80,25 L -90,70 Z"
-                fill="#ffffff"
-                stroke="#0f172a"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-
-              {/* 4. MID BAND ACCENT (Dynamic Blue & Cyan Gradient Stripe) */}
-              <path
-                d="M -25,-52 L 22,-40 C 22,-40 22,40 22,40 L -25,52 Z"
-                fill="url(#primaryGradient)"
-                stroke="#0f172a"
-                strokeWidth="3.5"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M 2,-42 L 22,-40 C 22,-40 22,40 22,40 L 2,42 Z"
-                fill="url(#accentGradient)"
-                opacity="0.95"
-              />
-
-              {/* 5. MOUTH INNER THROAT (Sleek Contrast elliptical cone) */}
-              <ellipse
-                cx="-90"
-                cy="0"
-                rx="20"
-                ry="68"
-                fill="url(#mouthGradient)"
-                stroke="#0f172a"
-                strokeWidth="3.5"
-              />
-
-              {/* 6. CONE CENTER CORE (Vibrant Cyan Core Dome) */}
-              <path
-                d="M -90,-24 C -68,-24 -68,24 -90,24"
-                fill="url(#accentGradient)"
-                stroke="#0f172a"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
-
-              {/* 7. DESIGN GRAPHICS / SLOTS FOR DIMENSION */}
-              <path d="M -15,-20 L 5,-15" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.5" />
-              <path d="M -10,-5 L 10,-3" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.5" />
-            </g>
-          </svg>
-        </motion.div>
-
-        {/* ==========================================
-            FLOATING BRAND-FAMILIAR INTERACTIVE BADGES
-            ========================================== */}
-
-        {/* BADGE 1: HEART (Slate/Black Base with white Heart) - Top Right */}
-        <motion.div
-          className="absolute top-[12%] right-[10%] z-30"
-          animate={{
-            y: [-12, 12, -12],
-            x: [-6, 6, -6],
-          }}
-          transition={{
-            duration: 7,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-ink-900 text-white shadow-soft hover:shadow-glow border-2 border-ink-800 transition duration-300">
-            <Heart className="h-6 w-6 text-red-400 fill-red-400" />
-          </div>
-        </motion.div>
-
-        {/* BADGE 2: SHARE / CONNECTIONS (White/Blue base with cyan nodes) - Middle Right */}
-        <motion.div
-          className="absolute top-[32%] right-0 z-30"
-          animate={{
-            y: [10, -10, 10],
-            x: [6, -6, 6],
-            scale: [1, 1.05, 1],
-          }}
-          transition={{
-            duration: 8.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-        >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ecfeff] text-accent-600 shadow-soft border-2 border-accent-200 hover:border-accent-400 transition duration-300">
-            <Share2 className="h-5 w-5 stroke-[2.5]" />
-          </div>
-        </motion.div>
-
-        {/* BADGE 3: PLAY / DIGITAL STREAM (Slate/Black with white Play) - Lower Middle Right */}
-        <motion.div
-          className="absolute top-[55%] right-[6%] z-30"
-          animate={{
-            y: [-8, 8, -8],
-            x: [5, -5, 5],
-          }}
-          transition={{
-            duration: 6.2,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 0.5,
-          }}
-        >
-          <div className="flex h-13 w-13 items-center justify-center rounded-full bg-ink-900 text-white shadow-soft border-2 border-ink-800 hover:scale-110 transition duration-300">
-            <Play className="h-5 w-5 fill-white ml-0.5" />
-          </div>
-        </motion.div>
-
-        {/* BADGE 4: LOCATION PIN / CLIENT REACH (Vibrant Cyan with white pin) - Bottom Right */}
-        <motion.div
-          className="absolute bottom-[10%] right-[16%] z-30"
-          animate={{
-            y: [12, -12, 12],
-            x: [-8, 8, -8],
-          }}
-          transition={{
-            duration: 7.8,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1.5,
-          }}
-        >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#22d3ee] to-[#0891b2] text-white shadow-glow border-2 border-white hover:rotate-12 transition duration-300">
-            <MapPin className="h-6 w-6 stroke-[2.2]" />
-          </div>
-        </motion.div>
-
-        {/* BADGE 5: CLIENT CONVERSATION / CHAT (Vibrant Emerald with white Message) - Left / Front */}
-        <motion.div
-          className="absolute top-[20%] left-0 z-30"
-          animate={{
-            y: [-9, 9, -9],
-            x: [-4, 4, -4],
-            scale: [0.98, 1.05, 0.98],
-          }}
-          transition={{
-            duration: 5.8,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 0.2,
-          }}
-        >
-          <div className="flex h-13 w-13 items-center justify-center rounded-full bg-gradient-to-br from-[#10b981] to-[#059669] text-white shadow-glow border-2 border-white hover:scale-108 transition duration-300">
-            <MessageCircle className="h-5 w-5 fill-white" />
-          </div>
-        </motion.div>
-
-        {/* BADGE 6: HIGH-PERFORMANCE CODE (White/Primary Blue with code brackets) - Bottom Left */}
-        <motion.div
-          className="absolute bottom-[24%] left-[4%] z-30"
-          animate={{
-            y: [10, -10, 10],
-            x: [6, -6, 6],
-          }}
-          transition={{
-            duration: 7.2,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1.2,
-          }}
-        >
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary-600 shadow-soft border-2 border-primary-100 hover:border-primary-400 transition duration-300">
-            <Code className="h-5 w-5 stroke-[2.5]" />
-          </div>
-        </motion.div>
-
-
-        {/* ==========================================
-            SPARKLING FOUR-POINT BLACK/SLATE STARS
-            ========================================== */}
-        
-        {/* Large Sparkle (Bottom Left) */}
-        <motion.div
-          className="absolute bottom-[16%] left-[22%] z-10 text-ink-900"
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 90, 180, 270, 360],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        >
-          <svg viewBox="0 0 40 40" className="w-10 h-10 fill-current">
-            <path d="M 20,0 Q 20,20 0,20 Q 20,20 20,40 Q 20,20 40,20 Q 20,20 20,0 Z" />
-          </svg>
-        </motion.div>
-
-        {/* Small Sparkle (Bottom Center) */}
-        <motion.div
-          className="absolute bottom-[8%] left-[46%] z-10 text-ink-900"
-          animate={{
-            scale: [0.8, 1.1, 0.8],
-            rotate: [360, 270, 180, 90, 0],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        >
-          <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current">
-            <path d="M 12,0 Q 12,12 0,12 Q 12,12 12,24 Q 12,12 24,12 Q 12,12 12,0 Z" />
-          </svg>
-        </motion.div>
-
-        {/* Tiny Sparkle (Top Center/Left) */}
-        <motion.div
-          className="absolute top-[8%] left-[34%] z-10 text-accent-500"
-          animate={{
-            scale: [0.7, 1.15, 0.7],
-            opacity: [0.5, 1, 0.5],
-          }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <Sparkles className="w-5 h-5" />
-        </motion.div>
-
-
-        {/* ==========================================
-            FLOATING COLOR DOTS / DECORATIONS
-            ========================================== */}
-        
-        {/* Soft Green Dot (Right side of orbits) */}
-        <motion.div
-          className="absolute bottom-[18%] right-[32%] w-3.5 h-3.5 rounded-full bg-[#a3e635] border border-ink-900"
-          animate={{
-            scale: [1, 1.3, 1],
-            y: [-6, 6, -6],
-          }}
-          transition={{
-            duration: 4.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Soft Blue Dot (Top center) */}
-        <motion.div
-          className="absolute top-[28%] left-[38%] w-3 h-3 rounded-full bg-primary-400/80"
-          animate={{
-            y: [5, -5, 5],
-            x: [-5, 5, -5],
-          }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Floating Indicator label ("BROADCAST LIVE" or "9.9k Inquiries") */}
-        <motion.div
-          className="absolute bottom-[3%] right-[2%] bg-white/95 backdrop-blur border border-emerald-100 rounded-xl px-2.5 py-1 flex items-center gap-1.5 shadow-card pointer-events-none"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span className="text-[10px] font-bold text-ink-900 tracking-tight">10x Leads Delivered</span>
-        </motion.div>
-
-        {/* Click Prompt */}
-        <div className="absolute top-[1%] left-1/2 -translate-x-1/2 text-[10px] font-mono text-ink-400 select-none pointer-events-none opacity-80 flex items-center gap-1">
-          <Globe className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: '24s' }} />
-          <span>Interactive Digital Hub</span>
+        {/* Real-time sync diagnostic feedback in page corners */}
+        <div className="absolute bottom-2 right-4 text-[9px] font-mono text-slate-500 uppercase tracking-widest">
+          CYCLE STABLE // 5000MS
         </div>
       </div>
     </div>

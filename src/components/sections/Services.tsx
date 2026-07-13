@@ -78,7 +78,7 @@ function ServiceRow({ service, index }: { service: (typeof services)[number]; in
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
         className={reversed ? 'lg:order-1' : ''}
       >
-        <ServiceIllustration image={service.image} accent={service.accent} />
+        <ServiceIllustration image={service.image} accent={service.accent} index={index} />
       </motion.div>
     </div>
   );
@@ -87,24 +87,39 @@ function ServiceRow({ service, index }: { service: (typeof services)[number]; in
 function ServiceIllustration({
   image,
   accent,
+  index = 0,
 }: {
   image: string;
   accent: string;
+  index?: number;
 }) {
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card sm:aspect-[4/3]">
+    <motion.div
+      animate={{
+        y: [0, -8, 0],
+      }}
+      transition={{
+        duration: 5 + (index % 3) * 0.8,
+        repeat: Infinity,
+        repeatType: 'mirror',
+        ease: 'easeInOut',
+        delay: index * 0.2,
+      }}
+      className="relative aspect-video w-full overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card sm:aspect-[4/3] group hover:shadow-xl transition-shadow duration-300"
+    >
       <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary-100/60 blur-2xl" />
       <div className="pointer-events-none absolute -bottom-12 -left-8 h-40 w-40 rounded-full bg-accent-400/20 blur-2xl" />
       
       <img
         src={image}
         alt="Service illustration"
-        className="h-full w-full object-cover"
+        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         loading="lazy"
+        referrerPolicy="no-referrer"
       />
       
       {/* Gradient overlay */}
-      <div className={`absolute inset-0 bg-gradient-to-br ${accent} opacity-10`} />
-    </div>
+      <div className={`absolute inset-0 bg-gradient-to-br ${accent} opacity-10 group-hover:opacity-15 transition-opacity duration-300`} />
+    </motion.div>
   );
 }

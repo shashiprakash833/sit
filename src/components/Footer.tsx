@@ -4,6 +4,7 @@ import {
   FaFacebookF,
 } from "react-icons/fa6";
 import { HiArrowRight } from "react-icons/hi2";
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { navLinks } from "../data/site";
 import { services } from "../data/services";
@@ -199,12 +200,12 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center gap-4 sm:gap-6">
-            <a
-              href="#"
+            <Link
+              to="/privacy-policy"
               className="text-xs text-gray-500 transition hover:text-blue-600"
             >
               Privacy Policy
-            </a>
+            </Link>
 
             <a
               href="#"
