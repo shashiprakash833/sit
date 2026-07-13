@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { HiBars3, HiXMark, HiArrowRight } from 'react-icons/hi2';
+import { HiBars3, HiXMark, HiArrowRight, HiPhone } from 'react-icons/hi2';
 import Logo from './Logo';
 import Button from './ui/Button';
 import { navLinks } from '../data/site';
@@ -56,8 +56,8 @@ export default function Navbar() {
           </ul>
 
           <div className="hidden lg:block">
-            <Button href="#contact" size="md" rightIcon={<HiArrowRight className="h-4 w-4" />}>
-              Get Free Consultation
+            <Button href="tel:+917989692202" size="md" leftIcon={<HiPhone className="h-4 w-4" />}>
+              Call Us
             </Button>
           </div>
 
@@ -126,8 +126,8 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.45, duration: 0.35 }}
                 >
-                  <Button href="#contact" size="lg" className="w-full" rightIcon={<HiArrowRight className="h-4 w-4" />} onClick={() => setOpen(false)}>
-                    Get Free Consultation
+                  <Button href="tel:+917989692202" size="lg" className="w-full" leftIcon={<HiPhone className="h-5 w-5" />} onClick={() => setOpen(false)}>
+                    Call Us
                   </Button>
                 </motion.div>
               </div>

@@ -2,6 +2,8 @@ import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import PopupContactForm from './components/ui/PopupContactForm';
+import SocialSidebar from './components/ui/SocialSidebar';
 import Hero from './components/sections/Hero';
 import Services from './components/sections/Services';
 import Features from './components/sections/Features';
@@ -9,6 +11,7 @@ import Industries from './components/sections/Industries';
 import WhyChooseUs from './components/sections/WhyChooseUs';
 import Process from './components/sections/Process';
 import Portfolio from './components/sections/Portfolio';
+import Pricing from './components/sections/Pricing';
 import CTA from './components/sections/CTA';
 import FAQ from './components/sections/FAQ';
 import Contact from './components/sections/Contact';
@@ -23,6 +26,7 @@ function Home() {
       <WhyChooseUs />
       <Process />
       <Portfolio />
+      <Pricing />
       <CTA />
       <FAQ />
       <Contact />
@@ -40,6 +44,8 @@ export default function App() {
         Skip to content
       </a>
       <Navbar />
+      <PopupContactForm />
+      <SocialSidebar />
       <main>
         <Routes>
           <Route path="/" element={<Navigate to="/website-development-services" replace />} />

@@ -10,28 +10,28 @@ import {
   HiArrowRight,
   HiSparkles,
   HiUser,
-  HiBuildingOffice,
-  HiGlobeAlt,
   HiBriefcase,
-  HiChatBubbleLeft,
 } from 'react-icons/hi2';
 import { Section, SectionHeading } from '../ui/Section';
 import Button from '../ui/Button';
 import emailjs from '@emailjs/browser';
+import JourneyAnimation from '../ui/JourneyAnimation';
 
 interface FormValues {
   name: string;
   phone: string;
   email: string;
-  company: string;
-  website: string;
   businessType: string;
-  requirement: string;
-  message: string;
 }
 
-const businessTypes = ['Startup', 'Small Business', 'Mid-size Company', 'Enterprise', 'Agency', 'Other'];
-const requirements = ['Custom Website Development', 'Website Redesign', 'Landing Page Development', 'Maintenance & Support', 'Not sure yet'];
+const businessTypes = [
+  'Startup',
+  'Small Business',
+  'Mid-size Company',
+  'Enterprise',
+  'Agency',
+  'Other',
+];
 
 const benefits = [
   'Free 30-minute consultation',
@@ -41,7 +41,7 @@ const benefits = [
 ];
 
 const contactItems = [
-  { icon: HiPhone, label: 'Call us', value: '+91 79896 92202' },
+  { icon: HiPhone, label: 'Call / WhatsApp us', value: '+91 79896 92202' },
   { icon: HiEnvelope, label: 'Email us', value: 'admin@smanv.com' },
   { icon: HiMapPin, label: 'Visit us', value: '4-72, Nacharam, Uppal, Hyderabad, Telangana, India' },
 ];
@@ -68,30 +68,30 @@ export default function Contact() {
     try {
       const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_8rn1x2f";
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_uy1crui";
-      
+
       console.log("EmailJS Config:", { serviceId, templateId });
-      
+
       if (!serviceId || !templateId) {
         throw new Error("EmailJS configuration missing. Please check environment variables.");
       }
-      
-      // Send email using EmailJS
+
+      // Send email using EmailJS with simplified fields
       const templateParams = {
         to_email: "smanvgroupsdigital@gmail.com",
         from_name: data.name,
         from_email: data.email,
         phone: data.phone,
-        company: data.company,
-        website: data.website,
         business_type: data.businessType,
-        requirement: data.requirement,
-        message: data.message,
+        company: "N/A",
+        website: "N/A",
+        requirement: "Website Development Inquiry",
+        message: `Business Type: ${data.businessType}. Quick contact form inquiry for a professional website.`,
       };
 
-      console.log("Sending email with params:", templateParams);
+      console.log("Sending email with contact form params:", templateParams);
       const response = await emailjs.send(serviceId, templateId, templateParams);
       console.log("Email sent successfully:", response);
-      
+
       setSubmitted(true);
       reset();
     } catch (error) {
@@ -124,7 +124,7 @@ export default function Contact() {
             <div className="relative">
               <h3 className="text-2xl font-bold text-blue-900">Why reach out?</h3>
               <p className="mt-2 text-sm leading-relaxed text-blue-800">
-                A real, senior person reads every message. No bots, no call centers.
+                A senior website consultant reviews every message. No automated bots or call centers.
               </p>
 
               <ul className="mt-6 space-y-3">
@@ -155,7 +155,12 @@ export default function Contact() {
                 })}
               </div>
 
-              <div className="mt-8 flex items-center gap-3 rounded-2xl bg-blue-500/20 p-4 backdrop-blur">
+              {/* Added GST Details note for trust (Point 4) */}
+              <div className="mt-4 text-xs text-blue-700/80 font-medium pl-14">
+                Company Reg: Hyderabad Office • GST Registered Invoice Available
+              </div>
+
+              <div className="mt-6 flex items-center gap-3 rounded-2xl bg-blue-500/20 p-4 backdrop-blur">
                 <HiClock className="h-6 w-6 shrink-0 text-blue-700" />
                 <div className="text-sm">
                   <div className="font-semibold text-blue-900">Average response time</div>
@@ -174,7 +179,8 @@ export default function Contact() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-1"
         >
-          <div className="relative w-full rounded-2xl border border-ink-100 bg-white p-4 shadow-card sm:p-5 lg:p-6 lg:rounded-3xl">
+          <div className="relative w-full rounded-2xl border border-ink-100 bg-white p-5 shadow-card sm:p-6 lg:p-7 lg:rounded-3xl">
+            <h3 className="text-lg font-bold text-ink-900 mb-3">Quick Lead Form</h3>
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div
@@ -194,7 +200,7 @@ export default function Contact() {
                   </motion.span>
                   <h3 className="mt-4 text-xl font-bold sm:mt-6 sm:text-2xl">Message sent!</h3>
                   <p className="mt-2 max-w-sm text-xs text-ink-500 sm:text-sm">
-                    Thanks for reaching out. A senior team member will reply within one business hour.
+                    Thanks for reaching out. We will get back to you within one business hour.
                   </p>
                   <Button
                     variant="outline"
@@ -215,88 +221,63 @@ export default function Contact() {
                   noValidate
                   className="grid grid-cols-1 gap-3 sm:gap-4"
                 >
+                  {/* Name Input */}
                   <div className="relative">
                     <HiUser className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-400" />
                     <input
                       type="text"
                       className="w-full min-h-[44px] rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400"
-                      placeholder="John Smith"
+                      placeholder="Your Full Name"
                       {...register('name', { required: 'Name is required' })}
                     />
                   </div>
 
+                  {/* Phone Input */}
                   <div className="relative">
                     <HiPhone className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-400" />
                     <input
                       type="tel"
                       className="w-full min-h-[44px] rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400"
-                      placeholder="+91 00000 00000"
-                      {...register('phone', { required: 'Phone is required' })}
+                      placeholder="WhatsApp / Phone Number"
+                      {...register('phone', { required: 'Phone number is required' })}
                     />
                   </div>
 
+                  {/* Email Input */}
                   <div className="relative">
                     <HiEnvelope className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-400" />
                     <input
                       type="email"
                       className="w-full min-h-[44px] rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400"
-                      placeholder="Email"
-                      {...register('email', { required: 'Email is required' })}
+                      placeholder="Email Address"
+                      {...register('email', { required: 'Email address is required' })}
                     />
                   </div>
 
-                  <div className="relative">
-                    <HiBuildingOffice className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-400" />
-                    <input
-                      type="text"
-                      className="w-full min-h-[44px] rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400"
-                      placeholder="Company Name"
-                      {...register('company')}
-                    />
-                  </div>
-
-                  <div className="relative">
-                    <HiGlobeAlt className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-400" />
-                    <input
-                      type="url"
-                      className="w-full min-h-[44px] rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400"
-                      placeholder="Website Link"
-                      {...register('website')}
-                    />
-                  </div>
-
+                  {/* Business Type Select */}
                   <div className="relative">
                     <HiBriefcase className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-400" />
-                    <select className="w-full min-h-[44px] rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400" {...register('businessType')}>
-                      <option value="">Business Type</option>
+                    <select
+                      className="w-full min-h-[44px] rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 appearance-none"
+                      {...register('businessType', { required: 'Please select business type' })}
+                    >
+                      <option value="">Select Business Type</option>
                       {businessTypes.map((t) => (
                         <option key={t} value={t}>{t}</option>
                       ))}
                     </select>
                   </div>
 
-                  <div className="relative">
-                    <HiChatBubbleLeft className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-400" />
-                    <select className="w-full min-h-[44px] rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400" {...register('requirement')}>
-                      <option value="">Website Requirement</option>
-                      {requirements.map((r) => (
-                        <option key={r} value={r}>{r}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="relative">
-                    <HiChatBubbleLeft className="absolute left-3 top-4 h-5 w-5 text-ink-400" />
-                    <textarea
-                      rows={3}
-                      className="w-full rounded-xl border border-ink-200 bg-white pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-400 resize-none"
-                      placeholder="Your Message"
-                      {...register('message', { required: 'Message is required' })}
-                    />
-                  </div>
-
-                  <Button type="submit" size="lg" className="w-full" disabled={isSubmitting} leftIcon={isSubmitting ? undefined : <HiSparkles className="h-5 w-5" />} rightIcon={isSubmitting ? undefined : <HiArrowRight className="h-5 w-5" />}>
-                    {isSubmitting ? 'Sending...' : 'Get In Touch'}
+                  {/* Submit Button */}
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full mt-2"
+                    disabled={isSubmitting}
+                    leftIcon={isSubmitting ? undefined : <HiSparkles className="h-5 w-5" />}
+                    rightIcon={isSubmitting ? undefined : <HiArrowRight className="h-5 w-5" />}
+                  >
+                    {isSubmitting ? 'Submitting...' : 'Get Free Quote'}
                   </Button>
                   <p className="text-center text-xs text-ink-400">
                     By submitting, you agree to our privacy policy. We never share your data.
@@ -305,6 +286,9 @@ export default function Contact() {
               )}
             </AnimatePresence>
           </div>
+
+          {/* Journey Simulation Animation */}
+          <JourneyAnimation />
         </motion.div>
       </div>
     </Section>

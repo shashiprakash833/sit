@@ -28,6 +28,7 @@ export const processSteps = [
 export const navLinks = [
   { label: 'Services', href: '#services' },
   { label: 'Features', href: '#features' },
+  { label: 'Pricing', href: '#pricing' },
   { label: 'Why Us', href: '#whychooseus' },
   { label: 'Contact Us', href: '#contact' },
 ];

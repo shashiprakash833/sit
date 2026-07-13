@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { HiGlobeAlt } from 'react-icons/hi2';
 import { Section, SectionHeading } from '../ui/Section';
 import { industries } from '../../data/industries';
 

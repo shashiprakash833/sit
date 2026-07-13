@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { HiArrowTopRightOnSquare } from 'react-icons/hi2';
 import { Section, SectionHeading } from '../ui/Section';
 import { projects, projectCategories } from '../../data/projects';
 

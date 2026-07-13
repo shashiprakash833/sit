@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   FaLinkedinIn,
   FaInstagram,
@@ -28,22 +27,6 @@ const socials = [
 ];
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [done, setDone] = useState(false);
-
-  const subscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!email) return;
-
-    setDone(true);
-    setEmail("");
-
-    setTimeout(() => {
-      setDone(false);
-    }, 3000);
-  };
-
   return (
     <footer className="relative overflow-hidden border-t border-ink-100 bg-white">
 
@@ -85,6 +68,17 @@ export default function Footer() {
               Premium website development, redesign, and maintenance for
               businesses that care about the details.
             </p>
+
+            <div className="mt-5 space-y-2 text-xs text-ink-500 font-medium">
+              <p className="flex items-start gap-1.5">
+                <span className="font-bold text-ink-800">Address:</span>
+                <span>4-72, Nacharam, Uppal, Hyderabad, Telangana, India</span>
+              </p>
+              <p className="flex items-center gap-1.5">
+                <span className="font-bold text-ink-800">GSTIN:</span>
+                <span>36AAGCS8331P1Z9 (GST Registered Invoice Provided)</span>
+              </p>
+            </div>
           </div>
 
           {/* Quick Links — 1 col on sm, 2 cols on lg */}
